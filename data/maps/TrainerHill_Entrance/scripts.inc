@@ -294,6 +294,7 @@ TrainerHill_Entrance_EventScript_Clerk2::
 TrainerHill_Entrance_Pokemart_Basic:
 	.2byte ITEM_X_SPEED
 	.2byte ITEM_X_SPECIAL
+	.2byte ITEM_X_SP_DEF
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_X_DEFEND
 	.2byte ITEM_DIRE_HIT

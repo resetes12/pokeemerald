@@ -255,7 +255,7 @@
 #define ITEM_STICK 225
 #define ITEM_INFINITE_REPEL 226
 #define ITEM_INFINITE_RARE_CANDIES 227
-#define ITEM_0E4 228
+#define ITEM_X_SP_DEF 228
 #define ITEM_0E5 229
 #define ITEM_0E6 230
 #define ITEM_0E7 231
@@ -500,6 +500,6 @@
 #define ITEM_B_USE_OTHER    2
 
 // Check if the item is one that can be used on a Pokémon.
-#define ITEM_HAS_EFFECT(item) ((item) >= ITEM_POTION && (item) <= MAX_BERRY_INDEX)
+#define ITEM_HAS_EFFECT(item) ((item) >= ITEM_POTION && ((item) <= MAX_BERRY_INDEX || (item) == ITEM_X_SP_DEF))
 
 #endif  // GUARD_CONSTANTS_ITEMS_H

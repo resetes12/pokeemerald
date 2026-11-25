@@ -1018,6 +1018,19 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
     },
 
+    [ITEM_X_SP_DEF] =
+    {
+        .name = _("X Sp. Def"),
+        .itemId = ITEM_X_SP_DEF,
+        .price = 350,
+        .description = sXSpDefDesc,
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .battleUsage = ITEM_B_USE_OTHER,
+        .battleUseFunc = ItemUseInBattle_StatIncrease,
+    },
+
     [ITEM_POKE_DOLL] =
     {
         .name = _("Poké Doll"),
@@ -2827,17 +2840,6 @@ const struct Item gItems[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_InfiniteRareCandies,
-    },
-
-    [ITEM_0E4] =
-    {
-        .name = _("????????"),
-        .itemId = ITEM_NONE,
-        .price = 0,
-        .description = sDummyDesc,
-        .pocket = POCKET_ITEMS,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
     [ITEM_0E5] =
@@ -5874,6 +5876,19 @@ const struct Item gItems2[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
     },
 
+    [ITEM_X_SP_DEF] =
+    {
+        .name = _("X Sp. Def"),
+        .itemId = ITEM_X_SP_DEF,
+        .price = 350,
+        .description = sXSpDefDesc,
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .battleUsage = ITEM_B_USE_OTHER,
+        .battleUseFunc = ItemUseInBattle_StatIncrease,
+    },
+
     [ITEM_POKE_DOLL] =
     {
         .name = _("Poké Doll"),
@@ -7682,17 +7697,6 @@ const struct Item gItems2[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_InfiniteRareCandies,
-    },
-
-    [ITEM_0E4] =
-    {
-        .name = _("????????"),
-        .itemId = ITEM_NONE,
-        .price = 0,
-        .description = sDummyDesc,
-        .pocket = POCKET_ITEMS,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
     [ITEM_0E5] =

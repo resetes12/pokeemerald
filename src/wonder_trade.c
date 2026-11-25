@@ -87,7 +87,6 @@ static const u16 sIsInvalidItem[] = {
     [ITEM_UNUSED_BERRY_1] = TRUE,
     [ITEM_UNUSED_BERRY_2] = TRUE,
     [ITEM_UNUSED_BERRY_3] = TRUE,
-    [ITEM_0E4]            = TRUE,
     [ITEM_0E5]            = TRUE,
     [ITEM_0E6]            = TRUE,
     [ITEM_0E7]            = TRUE,

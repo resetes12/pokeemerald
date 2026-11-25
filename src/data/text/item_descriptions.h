@@ -337,6 +337,11 @@ static const u8 sXSpecialDesc[] = _(
     "Sp. Atk during one\n"
     "battle.");
 
+static const u8 sXSpDefDesc[] = _(
+    "Raises the stat\n"
+    "Sp. Def during one\n"
+    "battle.");
+
 static const u8 sPokeDollDesc[] = _(
     "Use to flee from\n"
     "any battle with\n"

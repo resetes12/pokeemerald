@@ -5729,7 +5729,11 @@ u8 GetItemEffectType(u16 item)
     else if ((gSaveBlock1Ptr->tx_Mode_New_Citrus == 1) && (item != ITEM_ENIGMA_BERRY))
         itemEffect = gItemEffectTable[item - ITEM_POTION];
 
-    if ((itemEffect[0] & (ITEM0_DIRE_HIT | ITEM0_X_ATTACK)) || itemEffect[1] || itemEffect[2] || (itemEffect[3] & ITEM3_GUARD_SPEC))
+    if (item == ITEM_X_SP_DEF
+     || (itemEffect[0] & (ITEM0_DIRE_HIT | ITEM0_X_ATTACK))
+     || itemEffect[1]
+     || itemEffect[2]
+     || (itemEffect[3] & ITEM3_GUARD_SPEC))
         return ITEM_EFFECT_X_ITEM;
     else if (itemEffect[0] & ITEM0_SACRED_ASH)
         return ITEM_EFFECT_SACRED_ASH;

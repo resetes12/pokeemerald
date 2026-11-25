@@ -1088,6 +1088,7 @@ static const u16 sRandomValidItems[] =
     ITEM_X_SPEED,
     ITEM_X_ACCURACY,
     ITEM_X_SPECIAL,
+    ITEM_X_SP_DEF,
     ITEM_POKE_DOLL,
     ITEM_FLUFFY_TAIL,
     ITEM_SUPER_REPEL,
