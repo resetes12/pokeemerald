@@ -61,6 +61,7 @@ enum
     MENUITEM_BATTLE_BATTLESCENE,
     MENUITEM_BATTLE_BATTLESTYLE,
     MENUITEM_BATTLE_SPLIT,
+    MENUITEM_BATTLE_DOUBLE_BATTLES,
     MENUITEM_BATTLE_FAST_INTRO,
     MENUITEM_BATTLE_CURSOR_MEMORY,
     MENUITEM_BATTLE_NEW_BACKGROUNDS,
@@ -234,6 +235,7 @@ static void DrawChoices_BrighterNights(int selection, int y);
 static void DrawChoices_Font(int selection, int y);
 static void DrawChoices_CursorMemory(int selection, int y);
 static void DrawChoices_OverworldSpeed(int selection, int y);
+static void DrawChoices_DoubleBattles(int selection, int y);
 static void DrawBgWindowFrames(void);
 
 // EWRAM vars
@@ -297,6 +299,7 @@ struct // MENU_CUSTOM
     [MENUITEM_BATTLE_FAST_INTRO]       = {DrawChoices_FastIntro,          ProcessInput_Options_Two},
     [MENUITEM_BATTLE_SPLIT]            = {DrawChoices_Style,              ProcessInput_Options_Two},
     [MENUITEM_BATTLE_TYPE_EFFECTIVE]   = {DrawChoices_TypeEffective,      ProcessInput_Options_Two},
+    [MENUITEM_BATTLE_DOUBLE_BATTLES]  = {DrawChoices_DoubleBattles,      ProcessInput_Options_Two},
     [MENUITEM_BATTLE_SKIP_DELAYS]      = {DrawChoices_SkipDelays,        ProcessInput_Options_Two},
     [MENUITEM_BATTLE_BATTLE_SPEED]     = {DrawChoices_BattleSpeed,        ProcessInput_Options_Two},
     [MENUITEM_BATTLE_RUN_TYPE]         = {DrawChoices_Run_Type,           ProcessInput_Options_Four},
@@ -365,6 +368,7 @@ static const u8 *const sOptionMenuItemsNamesMain[MENUITEM_MAIN_COUNT] =
 };
 
 static const u8 sText_CursorMemory[]              = _("CURSOR MEMORY");
+static const u8 sText_OptionDoubleBattles[]       = _("DOUBLE BATTLES");
 static const u8 *const sOptionMenuItemsNamesCustom[MENUITEM_BATTLE_COUNT] =
 {
     [MENUITEM_BATTLE_BATTLESTYLE]      = gText_BattleStyle,
@@ -372,6 +376,7 @@ static const u8 *const sOptionMenuItemsNamesCustom[MENUITEM_BATTLE_COUNT] =
     [MENUITEM_BATTLE_FAST_INTRO]       = sText_OptionFastIntro,
     [MENUITEM_BATTLE_SPLIT]            = gText_OptionStyle,
     [MENUITEM_BATTLE_TYPE_EFFECTIVE]   = sText_OptionTypeEffective,
+    [MENUITEM_BATTLE_DOUBLE_BATTLES]   = sText_OptionDoubleBattles,
     [MENUITEM_BATTLE_SKIP_DELAYS]     = sText_OptionFastBattles,
     [MENUITEM_BATTLE_BATTLE_SPEED]     = sText_OptionBattleSpeed,
     [MENUITEM_BATTLE_RUN_TYPE]         = sText_OptionRunType,
@@ -447,6 +452,7 @@ static bool8 CheckConditions(int selection)
         case MENUITEM_BATTLE_FAST_INTRO:      return TRUE;
         case MENUITEM_BATTLE_SPLIT:           return TRUE;
         case MENUITEM_BATTLE_TYPE_EFFECTIVE:  return TRUE;
+        case MENUITEM_BATTLE_DOUBLE_BATTLES:  return TRUE;
         case MENUITEM_BATTLE_SKIP_DELAYS:     return TRUE;
         case MENUITEM_BATTLE_BATTLE_SPEED:    return TRUE;
         case MENUITEM_BATTLE_RUN_TYPE:        return TRUE;
@@ -559,6 +565,8 @@ static const u8 sText_Desc_NewBackgrounds_Old[]    = _("Original battle terrain 
 static const u8 sText_Desc_NewBackgrounds_New[]    = _("Modernized battle terrain\nbackgrounds, similar to Gen IV.");
 static const u8 sText_Desc_CursorMemoryOn[]        = _("The cursor in battle remembers\nthe {PKMN}'s last target.");
 static const u8 sText_Desc_CursorMemoryOff[]       = _("The cursor in battle does not\nremember the last target.");
+static const u8 sText_Desc_DoubleBattles_Old[]     = _("Immediate switch-ins. Spread moves\ndeal 50% damage. Gen III default.");
+static const u8 sText_Desc_DoubleBattles_Modern[]  = _("{COLOR 7}{COLOR 8}BETA!{COLOR 2} Slots stay empty until the turn\nends. Spread damage is 75%. Gen IV+.");
 static const u8 *const sOptionMenuItemDescriptionsCustom[MENUITEM_BATTLE_COUNT][4] =
 {
     [MENUITEM_BATTLE_BATTLESCENE]         = {sText_Desc_BattleScene_On,           sText_Desc_BattleScene_Off,        sText_Empty},
@@ -568,6 +576,7 @@ static const u8 *const sOptionMenuItemDescriptionsCustom[MENUITEM_BATTLE_COUNT][
     [MENUITEM_BATTLE_BATTLE_SPEED]        = {sText_Desc_BattleSpeedOn,            sText_Desc_BattleSpeedOff},
     [MENUITEM_BATTLE_SPLIT]               = {sText_Desc_StyleOn,                  sText_Desc_StyleOff},
     [MENUITEM_BATTLE_TYPE_EFFECTIVE]      = {sText_Desc_TypeEffectiveOn,          sText_Desc_TypeEffectiveOff},
+    [MENUITEM_BATTLE_DOUBLE_BATTLES]      = {sText_Desc_DoubleBattles_Old,        sText_Desc_DoubleBattles_Modern},
     [MENUITEM_BATTLE_LR_RUN]              = {sText_Desc_LR_Run_On,                sText_Desc_LR_Run_Off},
     [MENUITEM_BATTLE_BALL_PROMPT]         = {sText_Desc_Ball_Prompt_On,           sText_Desc_Ball_Prompt_Off},
     [MENUITEM_BATTLE_NEW_BACKGROUNDS]     = {sText_Desc_NewBackgrounds_Old,       sText_Desc_NewBackgrounds_New},
@@ -921,6 +930,7 @@ void CB2_InitOptionPlusMenu(void)
         sOptions->sel_battle[MENUITEM_BATTLE_BATTLE_SPEED]      = gSaveBlock2Ptr->optionsBattleSpeed;
         sOptions->sel_battle[MENUITEM_BATTLE_SPLIT]             = gSaveBlock2Ptr->optionStyle;
         sOptions->sel_battle[MENUITEM_BATTLE_TYPE_EFFECTIVE]    = gSaveBlock2Ptr->optionTypeEffective;
+        sOptions->sel_battle[MENUITEM_BATTLE_DOUBLE_BATTLES]    = gSaveBlock2Ptr->optionsDoubleBattleType == 1;
         sOptions->sel_battle[MENUITEM_BATTLE_LR_RUN]            = gSaveBlock2Ptr->optionsLRtoRun;
         sOptions->sel_battle[MENUITEM_BATTLE_BALL_PROMPT]       = gSaveBlock2Ptr->optionsBallPrompt;
         sOptions->sel_battle[MENUITEM_BATTLE_NEW_BACKGROUNDS]   = gSaveBlock2Ptr->optionsNewBackgrounds;
@@ -1163,6 +1173,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsBattleSpeed      = sOptions->sel_battle[MENUITEM_BATTLE_BATTLE_SPEED];
     gSaveBlock2Ptr->optionStyle             = sOptions->sel_battle[MENUITEM_BATTLE_SPLIT];
     gSaveBlock2Ptr->optionTypeEffective     = sOptions->sel_battle[MENUITEM_BATTLE_TYPE_EFFECTIVE];
+    gSaveBlock2Ptr->optionsDoubleBattleType   = sOptions->sel_battle[MENUITEM_BATTLE_DOUBLE_BATTLES];
     gSaveBlock2Ptr->optionsLRtoRun          = sOptions->sel_battle[MENUITEM_BATTLE_LR_RUN];
     gSaveBlock2Ptr->optionsBallPrompt       = sOptions->sel_battle[MENUITEM_BATTLE_BALL_PROMPT];
     gSaveBlock2Ptr->optionsNewBackgrounds   = sOptions->sel_battle[MENUITEM_BATTLE_NEW_BACKGROUNDS];
@@ -2207,6 +2218,25 @@ static void DrawChoices_CursorMemory(int selection, int y)
 
     DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, styles[0], active);
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(1, gText_BattleSceneOff, 198), y, styles[1], active);
+}
+
+static void DrawChoices_DoubleBattles(int selection, int y)
+{
+    bool8 active = CheckConditions(MENUITEM_BATTLE_DOUBLE_BATTLES);
+    u8 styles[2] = {0};
+    styles[selection] = 1;
+
+    if (selection == 0)
+    {
+        gSaveBlock2Ptr->optionsDoubleBattleType = 0; //Old
+    }
+    else
+    {
+        gSaveBlock2Ptr->optionsDoubleBattleType = 1; //Modern
+    }
+
+    DrawOptionMenuChoice(sText_Old, 104, y, styles[0], active);
+    DrawOptionMenuChoice(sText_New, GetStringRightAlignXOffset(1, sText_New, 198), y, styles[1], active);
 }
 
 static void DrawChoices_OverworldSpeed(int selection, int y)

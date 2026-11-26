@@ -162,6 +162,7 @@ Challenges page:
 * A nurse NPC is available after beating the game to farm EXP. in Lilycove.
 * New battle backgrounds, completely optional, in the options menu.
 * x2 battles! Enable "Anim Speed" option in the options menu.
+* Gen IV+ Style double battles. Defeated Pokémon aren't switched-in immediately, but at the end of the turn _(Optional)_.
 * Faster battle intros. Enable "Fast Intros" option in the options menu.
 * Faster-paced battles. Enable "Fast Battles" option in the options menu.
 * Win streaks in the Battle Frontier multiply the amount of Battle Points obtained even more.

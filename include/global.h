@@ -589,6 +589,7 @@ struct SaveBlock2
               // New fields may be added below here safely (with a version bump + migration).
               u8 shinySeen[NUM_DEX_FLAG_BYTES]; // Tracks whether trainer has ever seen/caught a shiny of each species. 
               u8 optionsOWSpeed:1;
+              u8 optionsDoubleBattleType:1;
 }; // sizeof=0xF2C + NUM_DEX_FLAG_BYTES
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;

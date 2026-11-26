@@ -5790,13 +5790,16 @@ static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void)
 
 static void RunTurnActionsFunctions(void)
 {
-    if (gBattleOutcome != 0)
+    bool8 modernDoubleBattle = (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gSaveBlock2Ptr->optionsDoubleBattleType == 1;
+
+    if (gBattleOutcome != 0 && (!modernDoubleBattle || gCurrentTurnActionNumber < gBattlersCount))
         gCurrentActionFuncId = B_ACTION_FINISHED;
 
     *(&gBattleStruct->savedTurnActionNumber) = gCurrentTurnActionNumber;
     sTurnActionsFuncsTable[gCurrentActionFuncId]();
 
-    if (gCurrentTurnActionNumber >= gBattlersCount) // everyone did their actions, turn finished
+    if (gCurrentTurnActionNumber >= gBattlersCount
+     && (!modernDoubleBattle || gCurrentActionFuncId == B_ACTION_FINISHED))
     {
         gHitMarker &= ~HITMARKER_PASSIVE_DAMAGE;
         gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];

@@ -668,7 +668,12 @@ void HandleAction_TryFinish(void)
 void HandleAction_NothingIsFainted(void)
 {
     gCurrentTurnActionNumber++;
-    gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
+    if (gCurrentTurnActionNumber >= gBattlersCount)
+        gCurrentActionFuncId = ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gSaveBlock2Ptr->optionsDoubleBattleType == 1)
+                             ? B_ACTION_TRY_FINISH
+                             : B_ACTION_FINISHED;
+    else
+        gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
     gHitMarker &= ~(HITMARKER_DESTINYBOND | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_ATTACKSTRING_PRINTED
                     | HITMARKER_NO_PPDEDUCT | HITMARKER_STATUS_ABILITY_EFFECT | HITMARKER_IGNORE_ON_AIR
                     | HITMARKER_IGNORE_UNDERGROUND | HITMARKER_IGNORE_UNDERWATER | HITMARKER_PASSIVE_DAMAGE
@@ -680,7 +685,10 @@ void HandleAction_ActionFinished(void)
 {
     *(gBattleStruct->monToSwitchIntoId + gBattlerByTurnOrder[gCurrentTurnActionNumber]) = PARTY_SIZE;
     gCurrentTurnActionNumber++;
-    gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
+    if (gCurrentTurnActionNumber >= gBattlersCount)
+        gCurrentActionFuncId = B_ACTION_FINISHED;
+    else
+        gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
     SpecialStatusesClear();
     gHitMarker &= ~(HITMARKER_DESTINYBOND | HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_ATTACKSTRING_PRINTED
                     | HITMARKER_NO_PPDEDUCT | HITMARKER_STATUS_ABILITY_EFFECT | HITMARKER_IGNORE_ON_AIR
@@ -1907,10 +1915,15 @@ bool8 HandleFaintedMonActions(void)
         case 0:
             gBattleStruct->faintedActionsBattlerId = 0;
             gBattleStruct->faintedActionsState++;
-            for (i = 0; i < gBattlersCount; i++)
+            if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+             || gSaveBlock2Ptr->optionsDoubleBattleType != 1
+             || gCurrentTurnActionNumber + 1 >= gBattlersCount)
             {
-                if (gAbsentBattlerFlags & gBitTable[i] && !HasNoMonsToSwitch(i, PARTY_SIZE, PARTY_SIZE))
-                    gAbsentBattlerFlags &= ~(gBitTable[i]);
+                for (i = 0; i < gBattlersCount; i++)
+                {
+                    if (gAbsentBattlerFlags & gBitTable[i] && !HasNoMonsToSwitch(i, PARTY_SIZE, PARTY_SIZE))
+                        gAbsentBattlerFlags &= ~(gBitTable[i]);
+                }
             }
             // fall through
         case 1:
@@ -1946,6 +1959,15 @@ bool8 HandleFaintedMonActions(void)
                 if (gBattleMons[gBattleStruct->faintedActionsBattlerId].hp == 0
                  && !(gAbsentBattlerFlags & gBitTable[gBattleStruct->faintedActionsBattlerId]))
                 {
+                    if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+                     && gSaveBlock2Ptr->optionsDoubleBattleType == 1
+                     && gBattleOutcome == 0
+                     && gCurrentTurnActionNumber + 1 < gBattlersCount
+                     && !HasNoMonsToSwitch(gBattleStruct->faintedActionsBattlerId, PARTY_SIZE, PARTY_SIZE))
+                    {
+                        gAbsentBattlerFlags |= gBitTable[gBattleStruct->faintedActionsBattlerId];
+                        continue;
+                    }
                     BattleScriptExecute(BattleScript_HandleFaintedMon);
                     gBattleStruct->faintedActionsState = 5;
                     return TRUE;

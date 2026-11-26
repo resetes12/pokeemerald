@@ -6834,9 +6834,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
                     damage /= 2;
             }
 
-            // Moves hitting both targets do half damage in double battles
+            // Moves hitting both targets do half damage in double battles, except if you have Modern Double battles (75%)
             if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gBattleMoves[move].target == MOVE_TARGET_BOTH && CountAliveMonsInBattle(BATTLE_ALIVE_DEF_SIDE) == 2)
-                damage /= 2;
+            {
+                if (gSaveBlock2Ptr->optionsDoubleBattleType == 1)
+                    damage = (damage * 3) / 4;
+                else
+                    damage /= 2;
+            }
 
             // Moves always do at least 1 damage.
             if (damage == 0)
@@ -6888,9 +6893,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
                     damage /= 2;
             }
 
-            // Moves hitting both targets do half damage in double battles
+            // Moves hitting both targets do half damage in double battles, except if you have Modern Double battles (75%)
             if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gBattleMoves[move].target == MOVE_TARGET_BOTH && CountAliveMonsInBattle(BATTLE_ALIVE_DEF_SIDE) == 2)
-                damage /= 2;
+            {
+                if (gSaveBlock2Ptr->optionsDoubleBattleType == 1)
+                    damage = (damage * 3) / 4;
+                else
+                    damage /= 2;
+            }
 
             // Moves always do at least 1 damage.
             if (damage == 0)
@@ -6942,9 +6952,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
                     damage /= 2;
             }
 
-            // Moves hitting both targets do half damage in double battles
+            // Moves hitting both targets do half damage in double battles, except if you have Modern Double battles (75%)
             if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gBattleMoves[move].target == MOVE_TARGET_BOTH && CountAliveMonsInBattle(BATTLE_ALIVE_DEF_SIDE) == 2)
-                damage /= 2;
+            {
+                if (gSaveBlock2Ptr->optionsDoubleBattleType == 1)
+                    damage = (damage * 3) / 4;
+                else
+                    damage /= 2;
+            }
         }
     }
     else if (gSaveBlock2Ptr->optionStyle == 1)
@@ -6988,9 +7003,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
                     damage /= 2;
             }
 
-            // Moves hitting both targets do half damage in double battles
+            // Moves hitting both targets do half damage in double battles, except if you have Modern Double battles (75%)
             if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && gBattleMoves[move].target == MOVE_TARGET_BOTH && CountAliveMonsInBattle(BATTLE_ALIVE_DEF_SIDE) == 2)
-                damage /= 2;
+            {
+                if (gSaveBlock2Ptr->optionsDoubleBattleType == 1)
+                    damage = (damage * 3) / 4;
+                else
+                    damage /= 2;
+            }
             // Are effects of weather negated with cloud nine or air lock
             if (WEATHER_HAS_EFFECT2)
             {
