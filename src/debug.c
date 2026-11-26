@@ -5164,7 +5164,7 @@ static void Task_WaitFadeAccessPC(u8 taskId)
 }
 static void DebugAction_AccessPC(u8 taskId)
 {
-    Debug_DestroyMenu_Full_Script(taskId, EventScript_PC);
+    Debug_DestroyMenu_Full_Script(taskId, EventScript_FakePC);
 }
 
 static void DebugAction_HatchAnEgg(u8 taskId)
