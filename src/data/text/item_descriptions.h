@@ -1097,6 +1097,11 @@ static const u8 sScannerDesc[] = _(
     "inside the\n"
     "Abandoned Ship.");
 
+static const u8 sPortablePCDesc[] = _(
+    "A portable PC that\n"
+    "can access the PC\n"
+    "system anywhere.");
+
 static const u8 sGoGogglesDesc[] = _(
     "Nifty goggles that\n"
     "protect eyes from\n"

@@ -62,6 +62,7 @@ OldaleTown_EventScript_InfiniteItems4::
 	giveitem ITEM_INFINITE_REPEL
 	giveitem ITEM_INFINITE_RARE_CANDIES
 	giveitem ITEM_HEALING_HEART
+	giveitem ITEM_PORTABLE_PC
 	msgbox OldaleTown_Text_InfiniteItems4, MSGBOX_NPC
 	setflag FLAG_INFINITE_STUFF
 	fadedefaultbgm
@@ -444,6 +445,8 @@ OldaleTown_Text_InfiniteItems1:
 	.string "An Infinite Repel, a Box filled with\n"
 	.string "Rare Candies, and a Healing Heart to\l"
 	.string "heal your {PKMN} party infinitely!\p"
+	.string "Plus the brand new Portable PC!\n"
+	.string "Access your PC everywhere!\p"
 	.string "But that's not all! If you accept all\n"
 	.string "these gifts, you'll be able to Edit\l"
 	.string "IVs and EVs from the Party Menu!\p"

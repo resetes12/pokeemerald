@@ -58,7 +58,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_FERTILIZER] = {gItemIcon_BerryPouch, gItemIconPalette_BerryPouch},
     // ????????
     [ITEM_HEALING_HEART] = {gItemIcon_HealingHeart, gItemIconPalette_HealingHeart},
-    [ITEM_036] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_PORTABLE_PC] = {gItemIcon_Scanner, gItemIconPalette_Scanner},
     [ITEM_037] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_038] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_039] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
