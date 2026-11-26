@@ -117,7 +117,8 @@ void HandleIntroSlide(u8 terrain)
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
     {
-        if (gSaveBlock2Ptr->optionsFastIntro == 1)
+        if (gSaveBlock2Ptr->optionsFastIntro == 1
+            || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
         {
             taskId = CreateTask(BattleIntroSlide3, 0);
         }
@@ -133,7 +134,8 @@ void HandleIntroSlide(u8 terrain)
     }
     else
     {
-        if (gSaveBlock2Ptr->optionsFastIntro == 1)
+        if (gSaveBlock2Ptr->optionsFastIntro == 1
+            || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
         {
             taskId = CreateTask(sBattleIntroSlideFuncs[terrain], 0);
         }

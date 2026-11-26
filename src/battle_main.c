@@ -865,7 +865,8 @@ static void CB2_InitBattleInternal(void)
     else
     {
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
-        if (gSaveBlock2Ptr->optionsFastIntro == 1)
+        if (gSaveBlock2Ptr->optionsFastIntro == 1
+            || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
         {
             ScanlineEffect_Clear();
 
@@ -916,7 +917,8 @@ static void CB2_InitBattleInternal(void)
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
     ResetTasks();
-    if ((gSaveBlock2Ptr->optionsFastIntro == 1) || (gBattleTypeFlags & BATTLE_TYPE_MULTI && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
+    if (gSaveBlock2Ptr->optionsFastIntro == 1
+        || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
     {
         DrawBattleEntryBackground();
     }
@@ -3222,7 +3224,8 @@ u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId)
 
 void SpriteCB_WildMon(struct Sprite *sprite)
 {
-    if (gSaveBlock2Ptr->optionsFastIntro == 1)
+    if (gSaveBlock2Ptr->optionsFastIntro == 1
+        || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
     {
         sprite->callback = SpriteCB_MoveWildMonToRight;
         StartSpriteAnimIfDifferent(sprite, 0);
@@ -3238,7 +3241,8 @@ void SpriteCB_WildMon(struct Sprite *sprite)
 
 static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
-    if (gSaveBlock2Ptr->optionsFastIntro == 1)
+    if (gSaveBlock2Ptr->optionsFastIntro == 1
+        || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
     {
         if ((gIntroSlideFlags & 1) == 0)
         {
@@ -3263,7 +3267,8 @@ static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
 {
     if (sprite->animEnded)
     {
-        if (gSaveBlock2Ptr->optionsFastIntro == 1)
+        if (gSaveBlock2Ptr->optionsFastIntro == 1
+            || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER)))
         {
             StartHealthboxSlideIn(sprite->sBattler);
             SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->sBattler]);
