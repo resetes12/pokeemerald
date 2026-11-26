@@ -1149,7 +1149,7 @@ BattleFrontier_Lounge9_IV_Finish:
 	.string "You should rest a bit before going.\p"
 	.string "Well, see you soon!$"
 
-@Chansey training
+@Blissey training
 
 BattleFrontier_Lounge9_Nurse::
 	faceplayer
@@ -1159,6 +1159,7 @@ BattleFrontier_Lounge9_Nurse::
 	case NO, BattleFrontier_Lounge9_Chansey1End
 	case YES, BattleFrontier_Lounge9_NurseBattle
 	case MULTI_B_PRESSED, BattleFrontier_Lounge9_Chansey1End
+	end
 
 BattleFrontier_Lounge9_NurseBattle::
 	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_NURSE, 0, BattleFrontier_Lounge9_NurseIntro, BattleFrontier_Lounge9_NurseDefeat, BattleFrontier_Lounge9_ChanseyBattleAgain
@@ -1171,6 +1172,12 @@ BattleFrontier_Lounge9_Chansey1End::
 BattleFrontier_Lounge9_ChanseyBattleAgain::
 	faceplayer
 	msgbox BattleFrontier_Lounge9_NurseRepeat, MSGBOX_AUTOCLOSE
+	waitmessage
+	fadescreen 0x1
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen 0x0
 	clearflag 0x85B
 	end
 
@@ -1189,10 +1196,12 @@ BattleFrontier_Lounge9_NurseIntro:
 	.string "Let's go, Blissey!$"
 
 BattleFrontier_Lounge9_NurseDefeat:
-	.string "Oh no… Blissey, use Soft-Boiled!$"
+	.string "Oh no…\n"
+	.string "Blissey, use Soft-Boiled!$"
 
 BattleFrontier_Lounge9_NurseRepeat:
-	.string "If you want, we can battle again!$"
+	.string "I'm going to heal up your party.\n"
+	.string "If you need to, we can battle again!$"
 
 BattleFrontier_Lounge9_NurseRepeat2:
 	.string "I'm the Experience Nurse!\n"
