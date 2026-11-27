@@ -98,17 +98,25 @@ EventScript_SmashRock:: @ fallthrough
 	special RockSmashWildEncounter
 	goto_if_eq VAR_RESULT, FALSE, EventScript_EndSmash
 	waitstate
+	call EventScript_SmashRock_Items_Common
+	call EventScript_SmashRock_Items_Rare
+	releaseall
+	end
+
+EventScript_SmashRock_Items_Common::
 	random 20
-	call_if_eq VAR_RESULT, 1, EventScript_RockSmashHeartscale
-	call_if_eq VAR_RESULT, 2, EventScript_RockSmashBlueShard
-	call_if_eq VAR_RESULT, 3, EventScript_RockSmashRedShard
-	call_if_eq VAR_RESULT, 4, EventScript_RockSmashGreenShard
-	call_if_eq VAR_RESULT, 5, EventScript_RockSmashYellowShard
+	goto_if_eq VAR_RESULT, 1, EventScript_RockSmashHeartscale
+	goto_if_eq VAR_RESULT, 2, EventScript_RockSmashBlueShard
+	goto_if_eq VAR_RESULT, 3, EventScript_RockSmashRedShard
+	goto_if_eq VAR_RESULT, 4, EventScript_RockSmashGreenShard
+	goto_if_eq VAR_RESULT, 5, EventScript_RockSmashYellowShard
+	return
+
+EventScript_SmashRock_Items_Rare::
 	random 30
 	call_if_eq VAR_RESULT, 1, EventScript_RockSmashDeepSeaTooth
 	call_if_eq VAR_RESULT, 2, EventScript_RockSmashDeepSeaScale
-	releaseall
-	end
+	return
 
 EventScript_FollowerFieldMove:
 	callfunc ScrFunc_GetDirectionToFace
@@ -185,45 +193,45 @@ EventScript_FollowerJumpWest:
 	return
 
 EventScript_EndSmash::
-	random 20
-	call_if_eq VAR_RESULT, 1, EventScript_RockSmashHeartscale
-	call_if_eq VAR_RESULT, 2, EventScript_RockSmashBlueShard
-	call_if_eq VAR_RESULT, 3, EventScript_RockSmashRedShard
-	call_if_eq VAR_RESULT, 4, EventScript_RockSmashGreenShard
-	call_if_eq VAR_RESULT, 5, EventScript_RockSmashYellowShard
-	random 30
-	call_if_eq VAR_RESULT, 1, EventScript_RockSmashDeepSeaTooth
-	call_if_eq VAR_RESULT, 2, EventScript_RockSmashDeepSeaScale
+	call EventScript_SmashRock_Items_Common
+	call EventScript_SmashRock_Items_Rare
 	releaseall
 	end
 
 EventScript_RockSmashHeartscale::
 	giveitem ITEM_HEART_SCALE
-	return
+	releaseall
+	end
 
 EventScript_RockSmashBlueShard::
 	giveitem ITEM_BLUE_SHARD
-	return
+	releaseall
+	end
 
 EventScript_RockSmashRedShard::
 	giveitem ITEM_RED_SHARD
-	return
+	releaseall
+	end
 
 EventScript_RockSmashGreenShard::
 	giveitem ITEM_GREEN_SHARD
-	return
+	releaseall
+	end
 
 EventScript_RockSmashYellowShard::
 	giveitem ITEM_YELLOW_SHARD
-	return
+	releaseall
+	end
 
 EventScript_RockSmashDeepSeaTooth::
 	giveitem ITEM_DEEP_SEA_TOOTH
-	return
+	releaseall
+	end
 
 EventScript_RockSmashDeepSeaScale::
 	giveitem ITEM_DEEP_SEA_SCALE
-	return
+	releaseall
+	end
 
 Movement_WalkUp:
 	walk_up
