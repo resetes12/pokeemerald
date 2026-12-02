@@ -927,31 +927,33 @@ u8 GetScaledLevel(u8 lvl)
     if (!FlagGet(FLAG_IS_CHAMPION))
     {
         if ((IsTrainerReadyForRematch() == TRUE) || (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_INTERVIEWER) && (gSaveBlock2Ptr->optionsDifficulty == 2)) 
-        //hardmode rematches level cap
+        // Hard mode rematches level cap
+        // Uses Normal level caps + Hard mode levels
         {
             if ((lvl >= 36) && (badgeCount == 5))
-                lvl = 33;
+                lvl = 36;
             else if ((lvl >= 48) && (badgeCount == 6))
-                lvl = 43;
+                lvl = 48;
             else if ((lvl >= 52) && (badgeCount == 7))
-                lvl = 47;
+                lvl = 52;
             else if ((lvl >= 64) && (badgeCount == 8))
-                lvl = 57;
+                lvl = 64;
         }
         else if ((IsTrainerReadyForRematch() == TRUE) || (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_INTERVIEWER) && (gSaveBlock2Ptr->optionsDifficulty == 1)) 
-        //normal mode rematch level cap
+        // Normal mode rematch level cap
+        // Uses Hard level caps levels
         {
             if ((lvl >= 33) && (badgeCount == 5))
-                lvl = 30;
+                lvl = 33;
             else if ((lvl >= 42) && (badgeCount == 6))
-                lvl = 37;
+                lvl = 42;
             else if ((lvl >= 46) && (badgeCount == 7))
-                lvl = 41;
+                lvl = 46;
             else if ((lvl >= 58) && (badgeCount == 8))
-                lvl = 53;
+                lvl = 58;
         }
         else if ((IsTrainerReadyForRematch() == TRUE) || (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_INTERVIEWER) && (gSaveBlock2Ptr->optionsDifficulty == 0)) 
-        //easy mode rematch level cap
+        // Easy mode rematch level cap
         {
             if ((lvl >= 30) && (badgeCount == 5))
                 lvl = 30;
